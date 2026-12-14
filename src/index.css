@@ -1,16 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600;700&family=Asap:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600;700&family=Asap:wght@400;500;600;700&family=Figtree:ital,wght@400;500;600;700&display=swap');
+:root {
+  --primary-blue: #0055ff;
+  --primary-dark: #101828;
+  --secondary-text: #475467;
+  --light-background: #f6f8fa;
+  --border-color: #e2e8f0;
+}
+
+html {
+  scroll-behavior: auto;
+  scroll-padding-top: 90px;
+}
 
 html,
 body {
   margin: 0;
   padding: 0;
-  scroll-behavior: smooth;
   font-family: "Arimo", "Inter", sans-serif;
   color: white;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+} 
+
+/* Global scroll behavior */
+html {
+  scroll-behavior: auto;
+  scroll-padding-top: 90px;
+}
+
+/* Scrollbar width */
+::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  border-radius: 9999px;
+  background: transparent;
+}
+
+/* Thumb */
+::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: #0055ff;
+}
+
+/* Remove all scrollbar buttons and arrows */
+::-webkit-scrollbar-button,
+::-webkit-scrollbar-button:single-button,
+::-webkit-scrollbar-button:vertical:decrement,
+::-webkit-scrollbar-button:vertical:increment,
+::-webkit-scrollbar-button:horizontal:decrement,
+::-webkit-scrollbar-button:horizontal:increment,
+::-webkit-scrollbar-button:start:decrement,
+::-webkit-scrollbar-button:end:increment {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  -webkit-appearance: none !important;
+}
+
+/* Remove corner */
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #0055ff transparent;
+}
+
+
+img,
+video {
+  max-width: 100%;
+}
+
+button,
+a,
+input,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Navigation scrollbar */
+#mobile-navigation ::-webkit-scrollbar,
+#desktop-mega-menu ::-webkit-scrollbar {
+  width: 4px;
+}
+
+#mobile-navigation ::-webkit-scrollbar-track,
+#desktop-mega-menu ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#mobile-navigation ::-webkit-scrollbar-thumb,
+#desktop-mega-menu ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  header *,
+  #mobile-navigation * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 .react-international-phone-input-container .react-international-phone-country-selector-button {
@@ -26,7 +146,7 @@ body {
   width: 100%;
   background: transparent !important;
   font-size: 12px !important;
-  color: #FFF !important;
+  color: #000 !important;
   height: 100% !important;
   margin-inline: auto;
   font-family: "Arimo", "Inter", sans-serif !important;
@@ -84,7 +204,7 @@ body {
 }
 
 .react-international-phone-country-selector-button__button-content {
-  margin-top: 10px;
+  margin-top: 0 !important;
 }
 
 @media (max-width : 425px) {
@@ -111,4 +231,840 @@ input:-webkit-autofill:active {
   -webkit-text-fill-color: white !important;
   background: #0D1B3A !important;
   transition: background-color 5000s ease-in-out 0s;
+}
+
+
+/* First Gen Digital — Contact phone input */
+
+.contact-phone-field {
+  width: 100%;
+  min-width: 0;
+
+  --react-international-phone-height: 46px;
+  --react-international-phone-background-color: #F5F7FA;
+  --react-international-phone-text-color: #101828;
+  --react-international-phone-border-color: #e2e8f0;
+  --react-international-phone-border-radius: 8px;
+  --react-international-phone-font-size: 14px;
+}
+
+.contact-phone-field .react-international-phone-input-container {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background-color: #F5F7FA;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.contact-phone-field .react-international-phone-input-container:focus-within {
+  border-color: #0055FF;
+  box-shadow: 0 0 0 3px rgba(0, 85, 255, 0.08);
+}
+
+.contact-phone-field .react-international-phone-input-container
+.react-international-phone-input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 46px !important;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 0 8px 8px 0;
+  background-color: transparent;
+  color: #101828;
+  outline: none;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.contact-phone-field .react-international-phone-input-container
+.react-international-phone-country-selector-button {
+  height: 46px;
+  padding: 0 10px;
+  border: 0;
+  border-right: 1px solid #e2e8f0;
+  border-radius: 8px 0 0 8px;
+  background-color: #eef1f5;
+}
+
+.contact-phone-field .react-international-phone-country-selector-dropdown {
+  z-index: 50;
+  max-width: calc(100vw - 64px);
+  color: #101828;
+  background-color: #ffffff;
+}
+
+@media (max-width: 639px) {
+  .contact-phone-field .react-international-phone-input-container
+  .react-international-phone-input {
+    font-size: 16px;
+  }
+}
+
+
+/* ======================================
+   FIRST GEN DIGITAL — LEGAL DOCUMENTS
+====================================== */
+
+#terms-document {
+  overflow-wrap: break-word;
+}
+
+#terms-document [data-policy-section] {
+  scroll-margin-top: 112px;
+}
+
+#terms-document button:focus-visible,
+#terms-document a:focus-visible {
+  outline: 2px solid #0055ff;
+  outline-offset: 4px;
+}
+
+@media (max-width: 639px) {
+  #terms-document [data-policy-section] {
+    scroll-margin-top: 90px;
+  }
+}
+
+/* ======================================
+   PRINT / SAVE AS PDF
+====================================== */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
+
+  html:has(#terms-document),
+  body:has(#terms-document) {
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  body:has(#terms-document) header,
+  body:has(#terms-document) footer,
+  body:has(#terms-document) .site-header,
+  body:has(#terms-document) .site-footer,
+  body:has(#terms-document) .mobile-bottom-nav,
+  body:has(#terms-document) .floating-whatsapp,
+  body:has(#terms-document) .no-print {
+    display: none !important;
+  }
+
+  #terms-document {
+    width: 100% !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  #terms-document .terms-grid {
+    display: block !important;
+  }
+
+  #terms-document .terms-layout {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  #terms-document .print-only {
+    display: block !important;
+  }
+
+  #terms-document h1 {
+    font-size: 26pt !important;
+    line-height: 1.2 !important;
+  }
+
+  #terms-document h2 {
+    font-size: 17pt !important;
+    line-height: 1.3 !important;
+  }
+
+  #terms-document h3 {
+    font-size: 12pt !important;
+  }
+
+  #terms-document p,
+  #terms-document li {
+    font-size: 10pt !important;
+    line-height: 1.65 !important;
+    color: #334155 !important;
+  }
+
+  #terms-document h1,
+  #terms-document h2,
+  #terms-document h3,
+  #terms-document h4 {
+    break-after: avoid;
+  }
+
+  #terms-document .policy-section {
+    padding-bottom: 18px !important;
+    margin-top: 22px !important;
+    scroll-margin-top: 0 !important;
+  }
+
+  #terms-document .policy-table {
+    overflow: visible !important;
+    box-shadow: none !important;
+  }
+
+  #terms-document .policy-desktop-table {
+    display: block !important;
+    overflow: visible !important;
+  }
+
+  #terms-document .policy-mobile-table {
+    display: none !important;
+  }
+
+  #terms-document table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    table-layout: fixed !important;
+  }
+
+  #terms-document thead {
+    display: table-header-group;
+  }
+
+  #terms-document tr {
+    break-inside: avoid;
+  }
+
+  #terms-document td,
+  #terms-document th {
+    border: 1px solid #e2e8f0 !important;
+    padding: 7px !important;
+    font-size: 8pt !important;
+    overflow-wrap: anywhere;
+  }
+
+  #terms-document * {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+    filter: none !important;
+  }
+
+  #terms-document a {
+    text-decoration: none !important;
+  }
+}
+
+
+/* ======================================
+   FIRST GEN DIGITAL — PRIVACY POLICY
+====================================== */
+
+#privacy-document {
+  overflow-wrap: break-word;
+}
+
+#privacy-document [data-privacy-section] {
+  scroll-margin-top: 112px;
+}
+
+#privacy-document button:focus-visible,
+#privacy-document a:focus-visible,
+.cookie-consent button:focus-visible,
+.cookie-consent a:focus-visible,
+.cookie-consent input:focus-visible {
+  outline: 2px solid #0055ff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1023px) {
+  #privacy-document [data-privacy-section] {
+    scroll-margin-top: 90px;
+  }
+}
+
+/* ======================================
+   PRIVACY DOCUMENT PRINT STYLING
+====================================== */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
+
+  html:has(#privacy-document),
+  body:has(#privacy-document) {
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+
+  body:has(#privacy-document) header,
+  body:has(#privacy-document) footer,
+  body:has(#privacy-document) .site-header,
+  body:has(#privacy-document) .site-footer,
+  body:has(#privacy-document) .mobile-bottom-nav,
+  body:has(#privacy-document) .floating-whatsapp,
+  body:has(#privacy-document) .cookie-consent,
+  body:has(#privacy-document) .no-print {
+    display: none !important;
+  }
+
+  #privacy-document {
+    background: white !important;
+    width: 100% !important;
+    overflow: visible !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  #privacy-document .privacy-layout {
+    max-width: none !important;
+    width: 100% !important;
+    padding: 0 !important;
+  }
+
+  #privacy-document .privacy-grid {
+    display: block !important;
+  }
+
+  #privacy-document .policy-desktop-table {
+    display: block !important;
+  }
+
+  #privacy-document .policy-mobile-table {
+    display: none !important;
+  }
+
+  #privacy-document .policy-table {
+    overflow: visible !important;
+  }
+
+  #privacy-document article {
+    box-shadow: none !important;
+  }
+
+  #privacy-document h1 {
+    font-size: 28pt !important;
+  }
+
+  #privacy-document h2 {
+    font-size: 17pt !important;
+  }
+
+  #privacy-document h3 {
+    font-size: 12pt !important;
+  }
+
+  #privacy-document p,
+  #privacy-document li {
+    font-size: 10pt !important;
+    line-height: 1.65 !important;
+  }
+
+  #privacy-document h1,
+  #privacy-document h2,
+  #privacy-document h3 {
+    break-after: avoid;
+  }
+
+  #privacy-document table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    table-layout: fixed !important;
+  }
+
+  #privacy-document thead {
+    display: table-header-group;
+  }
+
+  #privacy-document tr {
+    break-inside: avoid;
+  }
+
+  #privacy-document td,
+  #privacy-document th {
+    border: 1px solid #e2e8f0 !important;
+    padding: 8px !important;
+    font-size: 8pt !important;
+    overflow-wrap: anywhere;
+  }
+
+  #privacy-document * {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+  }
+
+  .cookie-consent {
+    display: none !important;
+  }
+}
+
+
+/* ====================================
+   CANCELLATION & REFUND POLICY
+==================================== */
+
+#refund-document {
+  overflow-wrap: break-word;
+}
+
+#refund-document [data-refund-section] {
+  scroll-margin-top: 112px;
+}
+
+#refund-document button:focus-visible,
+#refund-document a:focus-visible {
+  outline: 2px solid #0055ff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1023px) {
+  #refund-document [data-refund-section] {
+    scroll-margin-top: 90px;
+  }
+}
+
+/* ====================================
+   REFUND POLICY — PRINT
+==================================== */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
+
+  html:has(#refund-document),
+  body:has(#refund-document) {
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  body:has(#refund-document) header,
+  body:has(#refund-document) footer,
+  body:has(#refund-document) .site-header,
+  body:has(#refund-document) .site-footer,
+  body:has(#refund-document) .mobile-bottom-nav,
+  body:has(#refund-document) .floating-whatsapp,
+  body:has(#refund-document) .cookie-consent,
+  body:has(#refund-document) .no-print {
+    display: none !important;
+  }
+
+  #refund-document {
+    width: 100% !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #101828 !important;
+
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  #refund-document .refund-layout {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  #refund-document .refund-grid {
+    display: block !important;
+  }
+
+  #refund-document .policy-desktop-table {
+    display: block !important;
+  }
+
+  #refund-document .policy-mobile-table {
+    display: none !important;
+  }
+
+  #refund-document .policy-table {
+    overflow: visible !important;
+  }
+
+  #refund-document article {
+    box-shadow: none !important;
+  }
+
+  #refund-document h1 {
+    font-size: 26pt !important;
+    line-height: 1.2 !important;
+  }
+
+  #refund-document h2 {
+    font-size: 17pt !important;
+    line-height: 1.3 !important;
+  }
+
+  #refund-document h3 {
+    font-size: 12pt !important;
+  }
+
+  #refund-document p,
+  #refund-document li {
+    font-size: 10pt !important;
+    line-height: 1.65 !important;
+  }
+
+  #refund-document h1,
+  #refund-document h2,
+  #refund-document h3,
+  #refund-document h4 {
+    break-after: avoid;
+  }
+
+  #refund-document .policy-section {
+    padding-bottom: 18px !important;
+    margin-top: 20px !important;
+  }
+
+  #refund-document table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    table-layout: fixed !important;
+  }
+
+  #refund-document thead {
+    display: table-header-group;
+  }
+
+  #refund-document tr {
+    break-inside: avoid;
+  }
+
+  #refund-document th,
+  #refund-document td {
+    border: 1px solid #e2e8f0 !important;
+    padding: 7px !important;
+    font-size: 8pt !important;
+    overflow-wrap: anywhere;
+  }
+
+  #refund-document * {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+  }
+}
+
+
+
+/* ======================================
+   FIRST GEN DIGITAL — SERVICE DELIVERY
+====================================== */
+
+#delivery-document {
+  overflow-wrap: break-word;
+}
+
+#delivery-document [data-delivery-section] {
+  scroll-margin-top: 112px;
+}
+
+#delivery-document button:focus-visible,
+#delivery-document a:focus-visible {
+  outline: 2px solid #0055ff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1023px) {
+  #delivery-document [data-delivery-section] {
+    scroll-margin-top: 90px;
+  }
+}
+
+/* ======================================
+   SERVICE DELIVERY — PRINT
+====================================== */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
+
+  html:has(#delivery-document),
+  body:has(#delivery-document) {
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  body:has(#delivery-document) header,
+  body:has(#delivery-document) footer,
+  body:has(#delivery-document) .site-header,
+  body:has(#delivery-document) .site-footer,
+  body:has(#delivery-document) .mobile-bottom-nav,
+  body:has(#delivery-document) .floating-whatsapp,
+  body:has(#delivery-document) .cookie-consent,
+  body:has(#delivery-document) .no-print {
+    display: none !important;
+  }
+
+  #delivery-document {
+    width: 100% !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #101828 !important;
+
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  #delivery-document .delivery-layout {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  #delivery-document .delivery-grid {
+    display: block !important;
+  }
+
+  #delivery-document .policy-desktop-table {
+    display: block !important;
+    overflow: visible !important;
+  }
+
+  #delivery-document .policy-mobile-table {
+    display: none !important;
+  }
+
+  #delivery-document .policy-table {
+    overflow: visible !important;
+  }
+
+  #delivery-document article {
+    box-shadow: none !important;
+  }
+
+  #delivery-document h1 {
+    font-size: 26pt !important;
+    line-height: 1.2 !important;
+  }
+
+  #delivery-document h2 {
+    font-size: 17pt !important;
+    line-height: 1.3 !important;
+  }
+
+  #delivery-document h3 {
+    font-size: 12pt !important;
+  }
+
+  #delivery-document p,
+  #delivery-document li {
+    font-size: 10pt !important;
+    line-height: 1.65 !important;
+  }
+
+  #delivery-document h1,
+  #delivery-document h2,
+  #delivery-document h3,
+  #delivery-document h4 {
+    break-after: avoid;
+  }
+
+  #delivery-document .policy-section {
+    padding-bottom: 18px !important;
+    margin-top: 20px !important;
+    scroll-margin-top: 0 !important;
+  }
+
+  #delivery-document table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    table-layout: fixed !important;
+  }
+
+  #delivery-document thead {
+    display: table-header-group;
+  }
+
+  #delivery-document tr {
+    break-inside: avoid;
+  }
+
+  #delivery-document td,
+  #delivery-document th {
+    border: 1px solid #e2e8f0 !important;
+    padding: 7px !important;
+    font-size: 8pt !important;
+    overflow-wrap: anywhere;
+  }
+
+  #delivery-document * {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+  }
+}
+
+
+/* ======================================
+   FIRST GEN DIGITAL — COOKIE POLICY
+====================================== */
+
+#cookie-document {
+  overflow-wrap: break-word;
+}
+
+#cookie-document [data-cookie-section] {
+  scroll-margin-top: 112px;
+}
+
+#cookie-document button:focus-visible,
+#cookie-document a:focus-visible {
+  outline: 2px solid #0055ff;
+  outline-offset: 3px;
+}
+
+#cookie-preferences button:focus-visible {
+  outline-color: #93c5fd;
+}
+
+@media (max-width: 1023px) {
+  #cookie-document [data-cookie-section] {
+    scroll-margin-top: 90px;
+  }
+}
+
+/* ======================================
+   COOKIE POLICY — PRINT / PDF
+====================================== */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
+
+  html:has(#cookie-document),
+  body:has(#cookie-document) {
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  body:has(#cookie-document) header,
+  body:has(#cookie-document) footer,
+  body:has(#cookie-document) .site-header,
+  body:has(#cookie-document) .site-footer,
+  body:has(#cookie-document) .mobile-bottom-nav,
+  body:has(#cookie-document) .floating-whatsapp,
+  body:has(#cookie-document) .cookie-consent,
+  body:has(#cookie-document) .no-print {
+    display: none !important;
+  }
+
+  #cookie-document {
+    width: 100% !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #101828 !important;
+
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  #cookie-document .cookie-layout {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  #cookie-document .cookie-grid {
+    display: block !important;
+  }
+
+  #cookie-document article {
+    box-shadow: none !important;
+  }
+
+  /* Use readable storage cards in printed documents. */
+  #cookie-document .policy-desktop-table {
+    display: none !important;
+  }
+
+  #cookie-document .policy-mobile-table {
+    display: block !important;
+  }
+
+  #cookie-document .policy-table {
+    overflow: visible !important;
+  }
+
+  #cookie-document .policy-mobile-table article {
+    break-inside: avoid;
+  }
+
+  #cookie-document h1 {
+    font-size: 26pt !important;
+    line-height: 1.2 !important;
+  }
+
+  #cookie-document h2 {
+    font-size: 17pt !important;
+    line-height: 1.3 !important;
+  }
+
+  #cookie-document h3 {
+    font-size: 12pt !important;
+  }
+
+  #cookie-document p,
+  #cookie-document li {
+    font-size: 10pt !important;
+    line-height: 1.65 !important;
+  }
+
+  #cookie-document h1,
+  #cookie-document h2,
+  #cookie-document h3,
+  #cookie-document h4 {
+    break-after: avoid;
+  }
+
+  #cookie-document .policy-section {
+    padding-bottom: 18px !important;
+    margin-top: 20px !important;
+    scroll-margin-top: 0 !important;
+  }
+
+  #cookie-document * {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+  }
 }
